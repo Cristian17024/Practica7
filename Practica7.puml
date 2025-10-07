@@ -1,0 +1,51 @@
+@startuml
+abstract class Sensor {
+# String unidadMedida
+# boolean estaCalibrado
++ void calibrar()
++ {abstract}double leerValor()
+}
+
+
+class SistemaMonitoreo {
++ {static} void main(String[])
+}
+
+class DispositivoElectronico {
+- String modelo
+- String fabricante
+- double consumoEnergia
+- boolean encendido
++ void encender()
++ void apagar()
++ String obtenerEstado()
+}
+
+
+class SensorAceleracion {
+- double valorEjeX
+- double valorEjeY
+- double valorEjeZ
++ double leerValor()
+}
+
+
+class SensorTemperatura {
+- double valorActual
++ double leerValor()
+}
+
+
+class SensorPresion {
+- double valorActual
++ double leerValor()
+}
+
+
+
+
+DispositivoElectronico <|-- Sensor
+Sensor <|-- SensorAceleracion
+Sensor <|-- SensorTemperatura
+Sensor <|-- SensorPresion
+@enduml
